@@ -1,0 +1,5 @@
+build/
+*.log
+qpsk_spec.txt
+__pycache__/
+Makefile.local

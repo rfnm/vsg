@@ -1,0 +1,18 @@
+# RFNM VSG daemon: web-controlled vector signal generator (vsg generators -> LA9310 TX).
+# Radio ownership: the appd v3 radio lease owns app transitions - appd stops rfnm-spectrum
+# before starting this unit and gates on LA9310 readiness. vsgd no longer stops/restores
+# rfnm-spectrum itself, and the old ExecStartPre settle sleep is gone for the same reason.
+[Unit]
+Description=RFNM VSG daemon (vsg generators -> LA9310 TX, HTTP control on 7682)
+After=network.target nginx.service
+
+[Service]
+Type=simple
+ExecStart=/rfnm/vsg/bin/vsgd
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
