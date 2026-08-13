@@ -72,7 +72,7 @@ build/vsgd: all daemon/vsgd.cpp daemon/boardconf.h $(COMMON)/rfnm_json.h
 	@test -n "$(SYSROOT)" || { echo "set SYSROOT (or RFNM_SYSROOT / Makefile.local) to the board rootfs used as sysroot"; exit 1; }
 	$(CROSS)g++ --sysroot=$(SYSROOT) -O3 -std=c++17 -g -Wall -Iinclude -I$(LIBRFNM)/include -I$(COMMON) \
 		daemon/vsgd.cpp build/libvsg.a $(LIBRFNM)/build-imx8mp/librfnm.a \
-		-L$(SYSROOT)/usr/local/lib \
+		-L$(SYSROOT)/usr/local/lib -L$(SYSROOT)/usr/lib/aarch64-linux-gnu \
 		-Wl,-rpath-link,$(SYSROOT)/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,$(SYSROOT)/lib/aarch64-linux-gnu \
 		-lusb-1.0 -lspdlog -lfmt -lpthread -lm -o build/vsgd
 	@file build/vsgd | grep -q 'ARM aarch64' && echo vsgd cross build OK
